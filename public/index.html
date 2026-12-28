@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Steady Speaker — rehearse with your own pulse</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<header>
+  <h1>Steady Speaker</h1>
+  <p class="tagline">Rehearse your talk. Your webcam reads your pulse and breathing —
+  afterwards, see exactly where your talk spiked them.</p>
+  <span id="sourceBadge" class="badge">connecting…</span>
+</header>
+
+<section id="consentGate" class="card">
+  <h2>Before the camera: your consent</h2>
+  <ul>
+    <li>The Presage SmartSpectra SDK measures pulse, breathing rate and HRV
+        from your webcam <strong>on this machine</strong>. This page and its
+        server run on <code>127.0.0.1</code> only.</li>
+    <li><strong>Nothing is recorded.</strong> No video is saved, and camera
+        images never leave this machine. Measurements live in this tab's
+        memory and disappear when you close it.</li>
+    <li>The SDK opens an authenticated session with Presage and automatically
+        sends <strong>derived measurements</strong> (pulse, breathing rate, HRV)
+        with session identifiers to Presage to generate AI Insights — that
+        sharing cannot be switched off, and Presage may share those
+        measurements with Anthropic for that purpose. SDK telemetry is
+        switched <strong>off</strong> in this app.</li>
+    <li>This is rehearsal feedback, like watching a recording of yourself.
+        It is <strong>not</strong> a medical tool and makes no health claims.</li>
+  </ul>
+  <label class="consent-check">
+    <input type="checkbox" id="consentBox" />
+    I understand and I consent to camera-based measurement for this session.
+  </label>
+  <button id="startBtn" disabled>Start rehearsal session</button>
+</section>
+
+<section id="liveView" class="card hidden">
+  <div class="row stats">
+    <div class="stat"><span class="num" id="pulseNum">–</span><span class="lbl">pulse · bpm</span></div>
+    <div class="stat"><span class="num" id="breathNum">–</span><span class="lbl">breathing · /min</span></div>
+    <div class="stat"><span class="num" id="hrvNum">–</span><span class="lbl">HRV · ms</span></div>
+    <div class="stat"><span class="num" id="timerNum">0:00</span><span class="lbl">elapsed</span></div>
+  </div>
+
+  <div class="meter-wrap">
+    <div class="meter-label"><span>Composure meter</span><span id="phaseLbl">collecting baseline (30 s)…</span></div>
+    <div class="meter"><div id="meterFill"></div></div>
+  </div>
+
+  <div class="ring-wrap">
+    <div id="breathRing"></div>
+    <p class="hint">This ring breathes at <em>your</em> measured breathing rate.</p>
+  </div>
+
+  <button id="finishBtn">Finish &amp; see my timeline</button>
+</section>
+
+<section id="summaryView" class="card hidden">
+  <h2>Session timeline</h2>
+  <canvas id="chart" width="860" height="260"></canvas>
+  <div id="summaryText"></div>
+  <h3>Rehearse these parts again</h3>
+  <ol id="spikeList"></ol>
+  <p class="hint">Match the timestamps to your talk outline — those are the
+  moments your pulse ran highest. All of this existed only in this tab;
+  closing it deletes the session.</p>
+  <button id="againBtn">Start over</button>
+</section>
+
+<footer>
+  <div id="statusLine">…</div>
+  <details><summary>Debug: last raw SDK payload</summary><pre id="rawBox">(none yet)</pre></details>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
