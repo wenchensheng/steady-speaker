@@ -1,0 +1,28 @@
+:root { --ink:#1c2333; --muted:#5b6478; --accent:#2f7d5b; --warn:#c4553b; --card:#ffffff; --bg:#f2f4f0; }
+* { box-sizing: border-box; }
+body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; background:var(--bg); color:var(--ink); }
+header, .card, footer { max-width: 920px; margin: 18px auto; padding: 0 20px; }
+header h1 { margin-bottom: 4px; }
+.tagline { color: var(--muted); margin-top: 0; max-width: 640px; }
+.badge { display:inline-block; padding: 3px 10px; border-radius: 999px; font-size: 12px; background:#e4e8e2; color:var(--muted); }
+.badge.live { background:#dcefe4; color:var(--accent); font-weight:600; }
+.badge.mock { background:#f7e8d8; color:#96660f; font-weight:600; }
+.card { background:var(--card); border:1px solid #dde1d8; border-radius:14px; padding:22px 24px; }
+.hidden { display:none; }
+.consent-check { display:block; margin:14px 0; }
+button { background:var(--accent); color:#fff; border:0; border-radius:10px; padding:11px 18px; font-size:15px; cursor:pointer; }
+button:disabled { background:#a9b3ab; cursor:not-allowed; }
+.row.stats { display:flex; gap:18px; flex-wrap:wrap; }
+.stat { flex:1 1 140px; text-align:center; background:#f6f8f5; border-radius:12px; padding:14px 6px; }
+.stat .num { display:block; font-size:34px; font-weight:700; }
+.stat .lbl { color:var(--muted); font-size:12px; text-transform:uppercase; letter-spacing:.06em; }
+.meter-wrap { margin:22px 0 6px; }
+.meter-label { display:flex; justify-content:space-between; color:var(--muted); font-size:13px; margin-bottom:6px; }
+.meter { height:16px; background:#e7eae4; border-radius:999px; overflow:hidden; }
+#meterFill { height:100%; width:0%; background:var(--accent); transition: width .6s ease, background .6s ease; }
+.ring-wrap { text-align:center; margin:18px 0; }
+#breathRing { width:74px; height:74px; margin:0 auto; border-radius:50%; border:5px solid var(--accent); opacity:.75; }
+.hint { color:var(--muted); font-size:13px; }
+canvas { width:100%; height:auto; background:#fbfcfa; border:1px solid #e3e7e0; border-radius:10px; }
+footer { color:var(--muted); font-size:12px; padding-bottom:30px; }
+#rawBox { white-space:pre-wrap; word-break:break-word; max-height:180px; overflow:auto; background:#fff; border:1px solid #e3e7e0; border-radius:8px; padding:8px; }
